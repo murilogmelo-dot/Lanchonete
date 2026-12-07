@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete</title>
+</head>
+<body>
+    <script>
+        function mostra(frase){
+            document.write(frase + "<br>");
+        }
+        let precoCoxinha = 7;
+        let precoSuco = 6;
+        let precoPaoQueijo = 4;
+        function calculaSubtotal (preco, quantidade){
+            return (preco * quantidade);
+        } 
+        function aplicaDesconto (valor, percentual){
+            return valor - (valor * percentual / 100);
+        }
+        function calculaTroco (valorPago, valorTotal){
+            return valorPago - valorTotal;
+        }
+        let nomeCliente = prompt ("Qual é o nome do Cliente?");
+        let qtdCoxinha = prompt (nomeCliente + ", quantas coxinhas você quer?");
+        let qtdSuco = prompt (nomeCliente + ", quantos sucos você quer?");
+        let qtdPaoQueijo = prompt (nomeCliente + ", quantos pães de queijo você quer?");
+
+
+        let subtotalCoxinha = calculaSubtotal(precoCoxinha, qtdCoxinha);
+        let subtotalSuco = calculaSubtotal(precoSuco, qtdSuco);
+        let subtotalPaoQueijo = calculaSubtotal(precoPaoQueijo, qtdPaoQueijo);
+
+
+        let total = subtotalCoxinha + subtotalSuco + subtotalPaoQueijo;
+        let totalComDesconto = aplicaDesconto(total, 20);
+        let valorPago = Number(prompt("O total com desconto é R$ " + totalComDesconto.toFixed(2) + ". Quanto você vai Pagar?"));
+        let troco = calculaTroco(valorPago, totalComDesconto);
+
+
+        mostra("Cliente: " + nomeCliente);
+        mostra("subtotal Coxinha: R$ " + subtotalCoxinha.toFixed(2));
+        mostra("subtotal Suco: R$ " + subtotalSuco.toFixed(2));
+        mostra("subtotal Pão de Queijo: R$ " + subtotalPaoQueijo.toFixed(2));
+        mostra("Total: R$ " + total.toFixed(2));
+        mostra("Total com Desconto: R$ " + totalComDesconto.toFixed(2));
+        mostra("Troco: R$ " + troco.toFixed(2));
+    </script>
+</body>
+</html>
